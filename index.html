@@ -1,0 +1,696 @@
+<!doctype html>
+<html dir="rtl" lang="ar">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>زهر المودة | تنسيق زهور وباقات فاخرة بالدمام</title>
+<meta name="description" content="زهر المودة، الدمام. تنسيق زهور وباقات ورد فاخرة وتغليف هدايا لكل مناسبة. تقييم 4.9 على خرائط قوقل. اطلب باقتك عبر واتساب.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=El+Messiri:wght@500;600;700&family=Tajawal:wght@300;400;500;700;800&family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&display=swap" rel="stylesheet">
+<style>
+:root{
+  --ivory:#faf6f1;
+  --cream:#f3ece2;
+  --paper:#fffdfb;
+  --ink:#25201d;
+  --ink-soft:#5c534c;
+  --blush:#d98a9e;
+  --blush-deep:#b85f78;
+  --rose:#c76b83;
+  --sage:#7c8b74;
+  --sage-deep:#3f4a3c;
+  --gold:#b08d57;
+  --line:color-mix(in oklch, var(--ink) 12%, transparent);
+  --shadow-soft:0 24px 60px -30px rgba(63,74,60,.35);
+  --ease:cubic-bezier(.32,.72,0,1);
+  --ease-out:cubic-bezier(.22,1,.36,1);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{
+  font-family:'Tajawal',system-ui,sans-serif;
+  background:var(--ivory);
+  color:var(--ink);
+  line-height:1.85;
+  overflow-x:hidden;
+  font-weight:400;
+}
+.en,.num{font-family:'Cormorant Garamond',serif;direction:ltr;unicode-bidi:isolate}
+h1,h2,h3,.display{font-family:'El Messiri',serif;line-height:1.4;font-weight:600;letter-spacing:normal}
+a{color:inherit;text-decoration:none}
+img{max-width:100%;display:block}
+section{position:relative}
+.wrap{width:min(1180px,92vw);margin-inline:auto}
+
+/* grain overlay */
+.grain{position:fixed;inset:0;z-index:60;pointer-events:none;opacity:.035;mix-blend-mode:multiply;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='3'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");}
+
+/* scroll progress */
+#prog{position:fixed;inset-block-start:0;inset-inline:0;height:3px;z-index:70;
+  background:linear-gradient(90deg,var(--blush-deep),var(--gold));
+  transform:scaleX(0);transform-origin:right;}
+
+/* preloader */
+#pre{position:fixed;inset:0;z-index:90;background:var(--ivory);display:grid;place-items:center;
+  transition:opacity .7s var(--ease);}
+#pre .pl{text-align:center}
+#pre .bloom{width:56px;height:56px;margin:0 auto 14px;border-radius:50%;
+  background:radial-gradient(circle at 50% 45%,var(--blush) 0 30%,transparent 32%),
+             conic-gradient(from 0deg,var(--blush-deep),var(--rose),var(--blush),var(--blush-deep));
+  -webkit-mask:radial-gradient(circle at 50% 50%,transparent 34%,#000 36%);
+          mask:radial-gradient(circle at 50% 50%,transparent 34%,#000 36%);
+  animation:spin 1.5s linear infinite;}
+@keyframes spin{to{transform:rotate(360deg)}}
+#pre .plt{font-family:'El Messiri',serif;color:var(--sage-deep);font-size:1.1rem;letter-spacing:.02em}
+body.loaded #pre{opacity:0;visibility:hidden}
+
+/* NAV */
+nav{position:fixed;inset-block-start:0;inset-inline:0;z-index:50;transition:all .5s var(--ease);
+  padding-block:18px;}
+nav .bar{display:flex;align-items:center;justify-content:space-between;gap:16px;
+  width:min(1180px,92vw);margin-inline:auto;padding:10px 20px;border-radius:100px;
+  background:transparent;transition:all .5s var(--ease);border:1px solid transparent;}
+nav.stuck .bar{background:color-mix(in oklch,var(--paper) 82%,transparent);
+  backdrop-filter:blur(16px) saturate(1.3);-webkit-backdrop-filter:blur(16px) saturate(1.3);
+  border-color:var(--line);box-shadow:0 10px 30px -18px rgba(63,74,60,.4);}
+.brand{display:flex;align-items:center;gap:11px;font-family:'El Messiri',serif;font-weight:700;font-size:1.28rem;color:var(--ink)}
+.brand .mk{width:34px;height:34px;flex:none;display:grid;place-items:center;border-radius:50%;
+  background:linear-gradient(135deg,var(--blush-deep),var(--rose));color:#fff;box-shadow:0 6px 16px -6px var(--blush-deep)}
+.brand .mk svg{width:19px;height:19px}
+.navlinks{display:flex;gap:28px;align-items:center}
+.navlinks a{font-size:.98rem;color:var(--ink-soft);font-weight:500;position:relative;transition:color .3s}
+.navlinks a::after{content:"";position:absolute;inset-inline-start:0;inset-block-end:-5px;height:2px;width:0;
+  background:var(--blush-deep);transition:width .35s var(--ease)}
+.navlinks a:hover{color:var(--ink)}.navlinks a:hover::after{width:100%}
+.nav-cta{display:inline-flex;align-items:center;gap:9px;background:var(--sage-deep);color:#fff;
+  padding:10px 8px 10px 18px;border-radius:100px;font-family:'Tajawal';font-weight:700;font-size:.94rem;
+  transition:transform .4s var(--ease),background .4s}
+.nav-cta:hover{transform:translateY(-1px);background:#33402f}
+.nav-cta .ico{width:30px;height:30px;border-radius:50%;background:rgba(255,255,255,.16);display:grid;place-items:center;transition:transform .4s var(--ease)}
+.nav-cta:hover .ico{transform:translateX(-3px)}
+.nav-cta .ico svg{width:15px;height:15px}
+.burger{display:none;width:46px;height:46px;border:1px solid var(--line);border-radius:50%;background:var(--paper);
+  cursor:pointer;position:relative;flex:none}
+.burger span{position:absolute;inset-inline:13px;height:2px;background:var(--ink);border-radius:2px;transition:all .4s var(--ease)}
+.burger span:nth-child(1){inset-block-start:17px}
+.burger span:nth-child(2){inset-block-start:23px}
+.burger span:nth-child(3){inset-block-start:29px}
+body.menu-open .burger span:nth-child(1){transform:translateY(6px) rotate(45deg)}
+body.menu-open .burger span:nth-child(2){opacity:0}
+body.menu-open .burger span:nth-child(3){transform:translateY(-6px) rotate(-45deg)}
+
+/* mobile menu panel */
+.mpanel{position:fixed;inset:0;z-index:45;background:color-mix(in oklch,var(--ivory) 92%,transparent);
+  backdrop-filter:blur(22px);-webkit-backdrop-filter:blur(22px);
+  transform:translateX(106%);transition:transform .6s var(--ease);
+  display:flex;flex-direction:column;justify-content:center;padding:8vw;gap:6px}
+body.menu-open .mpanel{transform:translateX(0)}
+.mpanel a{font-family:'El Messiri',serif;font-size:2rem;color:var(--ink);padding-block:12px;
+  border-bottom:1px solid var(--line);opacity:0;transform:translateY(24px);transition:all .5s var(--ease)}
+body.menu-open .mpanel a{opacity:1;transform:none}
+body.menu-open .mpanel a:nth-child(1){transition-delay:.12s}
+body.menu-open .mpanel a:nth-child(2){transition-delay:.18s}
+body.menu-open .mpanel a:nth-child(3){transition-delay:.24s}
+body.menu-open .mpanel a:nth-child(4){transition-delay:.3s}
+body.menu-open .mpanel a:nth-child(5){transition-delay:.36s}
+body.menu-open .mpanel a:nth-child(6){transition-delay:.42s}
+
+/* HERO */
+.hero{min-height:100dvh;display:grid;grid-template-columns:1.05fr .95fr;align-items:stretch;
+  padding-block-start:96px;gap:0}
+.hero-copy{display:flex;flex-direction:column;justify-content:center;padding:40px clamp(20px,5vw,72px) 60px}
+.eyebrow{display:inline-flex;align-items:center;gap:9px;align-self:flex-start;
+  background:var(--paper);border:1px solid var(--line);border-radius:100px;
+  padding:7px 16px;font-size:.72rem;font-weight:700;letter-spacing:.02em;color:var(--sage-deep);margin-block-end:26px}
+.eyebrow .dot{width:7px;height:7px;border-radius:50%;background:var(--blush-deep);box-shadow:0 0 0 4px color-mix(in oklch,var(--blush) 40%,transparent)}
+.hero h1{font-size:clamp(2.6rem,6.4vw,4.6rem);line-height:1.28;color:var(--ink)}
+.hero h1 .accent{color:var(--blush-deep);font-style:italic;font-family:'Cormorant Garamond',serif;font-weight:600}
+.hero h1 .ln{display:block;overflow:hidden}
+.hero h1 .ln > span{display:block;transform:translateY(110%);animation:lnup .9s var(--ease-out) forwards}
+.hero h1 .ln:nth-child(2) > span{animation-delay:.12s}
+.hero h1 .ln:nth-child(3) > span{animation-delay:.24s}
+@keyframes lnup{to{transform:translateY(0)}}
+.hero p.sub{margin-block:26px 34px;font-size:1.14rem;color:var(--ink-soft);max-width:46ch;line-height:1.9}
+.hero-actions{display:flex;flex-wrap:wrap;gap:14px;align-items:center}
+.btn{display:inline-flex;align-items:center;gap:10px;border-radius:100px;font-family:'Tajawal';font-weight:700;
+  font-size:1rem;cursor:pointer;border:none;transition:transform .4s var(--ease),background .4s,box-shadow .4s}
+.btn-primary{background:var(--blush-deep);color:#fff;padding:14px 10px 14px 24px;box-shadow:0 16px 34px -16px var(--blush-deep)}
+.btn-primary:hover{transform:translateY(-2px);background:#a5546c}
+.btn-primary .ico{width:34px;height:34px;border-radius:50%;background:rgba(255,255,255,.18);display:grid;place-items:center;transition:transform .4s var(--ease)}
+.btn-primary:hover .ico{transform:translateX(-4px) scale(1.05)}
+.btn-primary .ico svg{width:16px;height:16px}
+.btn-ghost{background:transparent;color:var(--ink);padding:14px 24px;border:1px solid var(--ink)}
+.btn-ghost:hover{background:var(--ink);color:var(--ivory)}
+.hero-rating{margin-block-start:38px;display:flex;align-items:center;gap:14px}
+.hero-rating .stars{color:var(--gold);font-size:1.05rem;letter-spacing:2px}
+.hero-rating b{font-family:'Cormorant Garamond',serif;font-size:1.5rem;color:var(--ink)}
+.hero-rating span{font-size:.9rem;color:var(--ink-soft)}
+.hero-media{position:relative;overflow:hidden}
+.hero-media .frame{position:absolute;inset:22px;border-radius:26px;overflow:hidden;background:var(--cream);
+  box-shadow:var(--shadow-soft)}
+.hero-media .frame::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 55%,rgba(37,32,29,.28))}
+.hero-media img{width:100%;height:100%;object-fit:cover;animation:kb 26s var(--ease) infinite alternate}
+@keyframes kb{from{transform:scale(1.06)}to{transform:scale(1.18) translate(-2%,-1.5%)}}
+.hero-tag{position:absolute;inset-block-end:40px;inset-inline-start:40px;z-index:2;color:#fff;
+  background:color-mix(in oklch,var(--sage-deep) 55%,transparent);backdrop-filter:blur(8px);
+  border:1px solid rgba(255,255,255,.2);border-radius:16px;padding:12px 18px;font-family:'El Messiri';font-size:1.02rem}
+.petal{position:absolute;inset-block-start:-10px;width:14px;height:14px;border-radius:60% 0 60% 0;
+  background:color-mix(in oklch,var(--blush) 70%,transparent);opacity:.55;z-index:3;pointer-events:none;
+  animation:fall linear infinite}
+@keyframes fall{0%{transform:translateY(-20px) rotate(0);opacity:0}
+  10%{opacity:.6}90%{opacity:.5}100%{transform:translateY(105vh) rotate(320deg);opacity:0}}
+
+/* reveal */
+.rv{opacity:0;transform:translateY(40px);transition:opacity .9s var(--ease-out),transform .9s var(--ease-out)}
+.rv.in{opacity:1;transform:none}
+.d1{transition-delay:.08s}.d2{transition-delay:.16s}.d3{transition-delay:.24s}.d4{transition-delay:.32s}
+@media (prefers-reduced-motion:reduce){
+  *{animation:none!important}
+  .rv{opacity:1!important;transform:none!important}
+  .hero h1 .ln>span{transform:none!important}
+}
+
+/* section heading */
+.sec{padding-block:clamp(72px,11vw,140px)}
+.shead{max-width:640px;margin-block-end:52px}
+.shead .kick{font-size:.74rem;font-weight:700;letter-spacing:.24em;color:var(--blush-deep);text-transform:uppercase;margin-block-end:16px;display:block}
+.shead h2{font-size:clamp(2rem,4.4vw,3.1rem);color:var(--ink);text-wrap:balance}
+.shead p{margin-block-start:16px;color:var(--ink-soft);font-size:1.06rem;text-wrap:pretty}
+
+/* ABOUT */
+.about{background:var(--paper)}
+.about-grid{display:grid;grid-template-columns:.9fr 1.1fr;gap:clamp(30px,5vw,72px);align-items:center}
+.about-imgs{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.about-imgs .shell{background:var(--cream);border:1px solid var(--line);border-radius:24px;padding:8px}
+.about-imgs .shell img{border-radius:17px;aspect-ratio:3/4;object-fit:cover;width:100%}
+.about-imgs .shell:nth-child(1){margin-block-start:34px}
+.about-txt h2{font-size:clamp(1.9rem,4vw,2.8rem);margin-block-end:20px}
+.about-txt p{color:var(--ink-soft);margin-block-end:16px;line-height:1.95}
+.about-stats{display:flex;gap:34px;margin-block-start:30px;flex-wrap:wrap}
+.about-stats .st b{font-family:'Cormorant Garamond',serif;font-size:2.3rem;color:var(--blush-deep);display:block;line-height:1}
+.about-stats .st span{font-size:.9rem;color:var(--ink-soft)}
+
+/* COLLECTIONS */
+.coll-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+.ccard{background:var(--paper);border:1px solid var(--line);border-radius:26px;padding:8px;
+  transition:transform .5s var(--ease),box-shadow .5s var(--ease)}
+.ccard:hover{transform:translateY(-6px);box-shadow:var(--shadow-soft)}
+.ccard .core{background:var(--ivory);border-radius:20px;padding:30px 26px 28px;height:100%;position:relative;overflow:hidden}
+.ccard .core::before{content:"";position:absolute;inset-block-start:0;inset-inline:0;height:3px;
+  background:linear-gradient(90deg,var(--blush-deep),var(--gold));transform:scaleX(0);transform-origin:right;transition:transform .5s var(--ease)}
+.ccard:hover .core::before{transform:scaleX(1)}
+.ccard .ic{width:52px;height:52px;border-radius:15px;background:color-mix(in oklch,var(--blush) 22%,var(--paper));
+  display:grid;place-items:center;margin-block-end:18px;color:var(--blush-deep)}
+.ccard .ic svg{width:26px;height:26px}
+.ccard h3{font-size:1.32rem;margin-block-end:9px;color:var(--ink)}
+.ccard p{color:var(--ink-soft);font-size:.98rem;line-height:1.8}
+
+/* OCCASIONS band */
+.occ{background:var(--sage-deep);color:var(--ivory);overflow:hidden}
+.occ .shead h2,.occ .shead .kick{color:var(--ivory)}
+.occ .shead .kick{color:color-mix(in oklch,var(--blush) 75%,#fff)}
+.occ .shead p{color:color-mix(in oklch,var(--ivory) 78%,transparent)}
+.occ-row{display:flex;gap:14px;flex-wrap:wrap}
+.chip{border:1px solid rgba(255,255,255,.22);border-radius:100px;padding:12px 22px;font-weight:500;
+  font-size:1rem;background:rgba(255,255,255,.04);transition:all .4s var(--ease)}
+.chip:hover{background:rgba(255,255,255,.12);transform:translateY(-2px)}
+.chip .em{color:color-mix(in oklch,var(--blush) 80%,#fff);font-weight:700}
+
+/* GALLERY */
+.gal{columns:3;column-gap:16px}
+.gal .gi{break-inside:avoid;margin-block-end:16px;border-radius:20px;overflow:hidden;position:relative;cursor:pointer;
+  background:var(--cream)}
+.gal .gi img{width:100%;transition:transform .8s var(--ease)}
+.gal .gi::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 60%,rgba(37,32,29,.4));opacity:0;transition:opacity .4s}
+.gal .gi:hover img{transform:scale(1.07)}
+.gal .gi:hover::after{opacity:1}
+.gal .gi .zoom{position:absolute;inset-block-end:12px;inset-inline-start:12px;z-index:2;color:#fff;opacity:0;transform:translateY(8px);transition:all .4s var(--ease)}
+.gal .gi:hover .zoom{opacity:1;transform:none}
+.gal .gi .zoom svg{width:22px;height:22px}
+
+/* lightbox */
+#lb{position:fixed;inset:0;z-index:95;background:rgba(28,24,21,.9);backdrop-filter:blur(6px);
+  display:none;place-items:center;padding:5vw}
+#lb.on{display:grid}
+#lb img{max-width:90vw;max-height:88vh;border-radius:14px;box-shadow:0 40px 100px -30px rgba(0,0,0,.7)}
+#lb .x{position:absolute;inset-block-start:24px;inset-inline-end:24px;width:48px;height:48px;border-radius:50%;
+  border:1px solid rgba(255,255,255,.3);background:rgba(255,255,255,.08);color:#fff;font-size:1.5rem;cursor:pointer}
+
+/* WHY */
+.why{background:var(--paper)}
+.why-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:20px}
+.wcard{border:1px solid var(--line);border-radius:22px;padding:28px 24px;background:var(--ivory)}
+.wcard .ic{width:48px;height:48px;border-radius:14px;background:var(--sage-deep);color:var(--ivory);display:grid;place-items:center;margin-block-end:16px}
+.wcard .ic svg{width:24px;height:24px}
+.wcard h3{font-size:1.14rem;margin-block-end:8px}
+.wcard p{color:var(--ink-soft);font-size:.94rem;line-height:1.8}
+
+/* ORDER form */
+.order{background:linear-gradient(160deg,var(--cream),var(--ivory))}
+.order-shell{background:var(--paper);border:1px solid var(--line);border-radius:34px;padding:8px;box-shadow:var(--shadow-soft)}
+.order-core{background:var(--ivory);border-radius:27px;display:grid;grid-template-columns:.85fr 1.15fr;overflow:hidden}
+.order-aside{background:var(--sage-deep);color:var(--ivory);padding:clamp(30px,4vw,50px);display:flex;flex-direction:column;justify-content:center}
+.order-aside .kick{color:color-mix(in oklch,var(--blush) 78%,#fff);font-size:.74rem;font-weight:700;letter-spacing:.22em;text-transform:uppercase}
+.order-aside h2{color:var(--ivory);font-size:clamp(1.7rem,3.4vw,2.5rem);margin-block:14px 16px}
+.order-aside p{color:color-mix(in oklch,var(--ivory) 80%,transparent);line-height:1.9;font-size:1rem}
+.order-aside .waline{margin-block-start:26px;display:inline-flex;align-items:center;gap:10px;font-family:'Cormorant Garamond',serif;font-size:1.35rem;direction:ltr}
+.order-form{padding:clamp(28px,4vw,46px);display:grid;gap:16px}
+.fld label{display:block;font-size:.9rem;font-weight:700;margin-block-end:7px;color:var(--ink)}
+.fld input,.fld select,.fld textarea{width:100%;background:var(--paper);border:1px solid var(--line);border-radius:14px;
+  padding:13px 15px;font-family:'Tajawal';font-size:1rem;color:var(--ink);transition:border-color .3s,box-shadow .3s}
+.fld input:focus,.fld select:focus,.fld textarea:focus{outline:none;border-color:var(--blush-deep);
+  box-shadow:0 0 0 4px color-mix(in oklch,var(--blush) 30%,transparent)}
+.fld textarea{resize:vertical;min-height:84px;field-sizing:content}
+.frow{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.order-form .btn-primary{justify-content:center;width:100%;margin-block-start:6px}
+.ferr{color:var(--blush-deep);font-size:.88rem;font-weight:700;display:none}
+.ferr.show{display:block}
+
+/* CONTACT */
+.contact-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.cc{background:var(--paper);border:1px solid var(--line);border-radius:24px;padding:30px 26px;transition:transform .4s var(--ease)}
+.cc:hover{transform:translateY(-4px)}
+.cc .ic{width:50px;height:50px;border-radius:14px;background:color-mix(in oklch,var(--blush) 20%,var(--paper));color:var(--blush-deep);display:grid;place-items:center;margin-block-end:16px}
+.cc .ic svg{width:25px;height:25px}
+.cc h3{font-size:1.14rem;margin-block-end:6px}
+.cc p,.cc a{color:var(--ink-soft);font-size:.98rem}
+.cc a.big{display:block;font-family:'Cormorant Garamond',serif;font-size:1.3rem;color:var(--ink);direction:ltr;margin-block-start:4px}
+
+/* FOOTER */
+footer{background:var(--ink);color:color-mix(in oklch,var(--ivory) 82%,transparent);padding-block:56px 30px}
+footer .ftop{display:flex;justify-content:space-between;gap:30px;flex-wrap:wrap;align-items:flex-start;margin-block-end:34px}
+footer .brand{color:#fff}
+footer .fnav{display:flex;gap:24px;flex-wrap:wrap}
+footer .fnav a{color:color-mix(in oklch,var(--ivory) 70%,transparent);font-size:.96rem;transition:color .3s}
+footer .fnav a:hover{color:#fff}
+footer .fbot{border-top:1px solid rgba(255,255,255,.12);padding-block-start:22px;display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;font-size:.88rem}
+footer .fbot a{color:var(--blush)}
+
+/* FAB */
+.fab{position:fixed;inset-block-end:24px;inset-inline-end:24px;z-index:55;width:60px;height:60px;border-radius:50%;
+  background:#25d366;display:grid;place-items:center;box-shadow:0 14px 30px -8px rgba(37,211,102,.6);
+  transition:transform .4s var(--ease)}
+.fab:hover{transform:scale(1.08)}
+.fab svg{width:32px;height:32px;fill:#fff}
+.fab::before{content:"";position:absolute;inset:0;border-radius:50%;background:#25d366;opacity:.5;animation:pulse 2.4s ease-out infinite;z-index:-1}
+@keyframes pulse{0%{transform:scale(1);opacity:.5}100%{transform:scale(1.9);opacity:0}}
+
+/* responsive */
+@media (max-width:920px){
+  .hero{grid-template-columns:1fr;padding-block-start:88px}
+  .hero-media{min-height:56vh;order:-1}
+  .hero-media .frame{inset:16px}
+  .about-grid,.order-core{grid-template-columns:1fr}
+  .coll-grid,.why-grid,.contact-grid{grid-template-columns:1fr 1fr}
+  .gal{columns:2}
+  .navlinks,.nav-cta{display:none}
+  .burger{display:block}
+}
+@media (max-width:560px){
+  .coll-grid,.why-grid,.contact-grid,.frow{grid-template-columns:1fr}
+  .gal{columns:1}
+  .about-imgs{grid-template-columns:1fr 1fr}
+  .hero-tag{inset-inline-start:24px;inset-block-end:24px;font-size:.92rem}
+  .wrap,.hero-copy{padding-inline:6px}
+  nav .bar{padding:8px 12px}
+}
+</style>
+</head>
+<body>
+<div class="grain"></div>
+<div id="prog"></div>
+
+<div id="pre"><div class="pl"><div class="bloom"></div><div class="plt">زهر المودة</div></div></div>
+
+<nav id="nav">
+  <div class="bar">
+    <a href="#" class="brand">
+      <span class="mk"><svg viewBox="0 0 24 24" fill="none"><path d="M12 3c1.6 0 2.9 1.3 2.9 2.9C16.5 5 18 6.5 18 8.6c0 1.5-1 2.8-2.4 3.2C17 12.6 18 14 18 15.6 18 17.7 16.3 19 14.3 19c-.9 0-1.7-.3-2.3-.9-.6.6-1.4.9-2.3.9C7.7 19 6 17.7 6 15.6c0-1.6 1-3 2.4-3.8C7 11.4 6 10.1 6 8.6 6 6.5 7.5 5 9.1 5.9 9.1 4.3 10.4 3 12 3Z" stroke="currentColor" stroke-width="1.4" fill="currentColor" fill-opacity=".18"/><circle cx="12" cy="12" r="1.7" fill="currentColor"/></svg></span>
+      زهر المودة
+    </a>
+    <div class="navlinks">
+      <a href="#about">عن المتجر</a>
+      <a href="#collections">تشكيلاتنا</a>
+      <a href="#gallery">المعرض</a>
+      <a href="#why">لماذا نحن</a>
+      <a href="#contact">تواصل</a>
+    </div>
+    <a href="#order" class="nav-cta">اطلب باقتك
+      <span class="ico"><svg viewBox="0 0 24 24" fill="none"><path d="M14 5l-7 7 7 7" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+    </a>
+    <button class="burger" id="burger" aria-label="القائمة"><span></span><span></span><span></span></button>
+  </div>
+</nav>
+
+<div class="mpanel" id="mpanel">
+  <a href="#about">عن المتجر</a>
+  <a href="#collections">تشكيلاتنا</a>
+  <a href="#gallery">المعرض</a>
+  <a href="#why">لماذا نحن</a>
+  <a href="#order">اطلب باقتك</a>
+  <a href="#contact">تواصل</a>
+</div>
+
+<!-- HERO -->
+<header class="hero">
+  <div class="hero-copy">
+    <span class="eyebrow"><span class="dot"></span>الدمام · تنسيق زهور وتغليف هدايا</span>
+    <h1>
+      <span class="ln"><span>زهورٌ تحمل</span></span>
+      <span class="ln"><span><span class="accent">مودّتك</span> نيابةً عنك</span></span>
+      <span class="ln"><span>في كل مناسبة</span></span>
+    </h1>
+    <p class="sub">باقات ورد طبيعي وتنسيقات فاخرة وصناديق هدايا مُعدّة بعناية في الدمام. نختار لك أجمل الزهور ونغلّفها بذوقٍ يليق بلحظتك.</p>
+    <div class="hero-actions">
+      <a href="#order" class="btn btn-primary">اطلب باقتك الآن
+        <span class="ico"><svg viewBox="0 0 24 24" fill="none"><path d="M14 5l-7 7 7 7" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+      </a>
+      <a href="#gallery" class="btn btn-ghost">شاهد أعمالنا</a>
+    </div>
+    <div class="hero-rating">
+      <span class="stars">★★★★★</span>
+      <b class="num">4.9</b>
+      <span>تقييم زوّارنا على خرائط قوقل · <span class="num">210</span> مراجعة</span>
+    </div>
+  </div>
+  <div class="hero-media">
+    <div class="frame"><img src="assets/img/p01.jpg" alt="باقة ورد فاخرة من زهر المودة" fetchpriority="high"></div>
+    <div class="hero-tag">مصنوعة يدويًا · تُسلّم في نفس اليوم</div>
+  </div>
+</header>
+
+<!-- ABOUT -->
+<section class="sec about" id="about">
+  <div class="wrap about-grid">
+    <div class="about-imgs">
+      <div class="shell rv"><img src="assets/img/p02.jpg" alt="تنسيق زهور ملوّن"></div>
+      <div class="shell rv d1"><img src="assets/img/p10.jpg" alt="متجر زهر المودة بالدمام"></div>
+    </div>
+    <div class="about-txt rv d1">
+      <span class="shead kick" style="display:block">قصتنا</span>
+      <h2>ذوقٌ رفيع في كل تفصيلة زهرة</h2>
+      <p>في «زهر المودة» نؤمن أن الباقة ليست مجرد ورد، بل رسالة. نختار الزهور الطازجة يوميًا وننسّقها بأيدٍ خبيرة لتصل إلى من تحب معبّرةً عن مشاعرك بأبهى صورة.</p>
+      <p>من باقات العروس إلى صناديق الهدايا وتنسيقات المناسبات والتعازي، نصمّم لك قطعة فريدة تليق بالمقام، مع تغليفٍ أنيق وتسليمٍ في موعده داخل الدمام.</p>
+      <div class="about-stats">
+        <div class="st"><b class="num">4.9</b><span>تقييم قوقل</span></div>
+        <div class="st"><b class="num">210+</b><span>مراجعة موثّقة</span></div>
+        <div class="st"><b>يومي</b><span>ورد طازج مختار</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- COLLECTIONS -->
+<section class="sec" id="collections">
+  <div class="wrap">
+    <div class="shead rv">
+      <span class="kick">تشكيلاتنا</span>
+      <h2>باقات وتنسيقات لكل مناسبة</h2>
+      <p>تشكيلة متنوّعة صُمّمت بعناية، تختار منها ما يناسب لحظتك ونجهّزها لك بأناقة.</p>
+    </div>
+    <div class="coll-grid">
+      <div class="ccard rv"><div class="core">
+        <div class="ic"><svg viewBox="0 0 24 24" fill="none"><path d="M12 21s-7-4.3-7-9.5A3.5 3.5 0 0 1 12 8a3.5 3.5 0 0 1 7 3.5C19 16.7 12 21 12 21Z" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></svg></div>
+        <h3>باقات العروس</h3><p>باقات زفاف فاخرة تُنسّق خصيصًا لتكمل إطلالة يومك الأجمل.</p>
+      </div></div>
+      <div class="ccard rv d1"><div class="core">
+        <div class="ic"><svg viewBox="0 0 24 24" fill="none"><path d="M12 4c2 3 5 4 5 7a5 5 0 0 1-10 0c0-3 3-4 5-7Z" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/><path d="M12 15v5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg></div>
+        <h3>بوكيهات الورد</h3><p>باقات ورد طبيعي متعددة الألوان بتغليفٍ عصري راقٍ يعبّر عن مشاعرك.</p>
+      </div></div>
+      <div class="ccard rv d2"><div class="core">
+        <div class="ic"><svg viewBox="0 0 24 24" fill="none"><rect x="4" y="8" width="16" height="12" rx="2" stroke="currentColor" stroke-width="1.5"/><path d="M4 8l8-4 8 4M12 4v16" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></svg></div>
+        <h3>صناديق الورد</h3><p>صناديق أنيقة تجمع الورد والهدايا في تنسيقٍ فاخر يبقى في الذاكرة.</p>
+      </div></div>
+      <div class="ccard rv"><div class="core">
+        <div class="ic"><svg viewBox="0 0 24 24" fill="none"><path d="M4 12h16M12 4v16" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/><circle cx="12" cy="12" r="8" stroke="currentColor" stroke-width="1.5"/></svg></div>
+        <h3>تنسيقات المناسبات</h3><p>تنسيقات مواليد وتخرّج ونجاح واحتفالات بلمسة مميّزة تُفرح القلب.</p>
+      </div></div>
+      <div class="ccard rv d1"><div class="core">
+        <div class="ic"><svg viewBox="0 0 24 24" fill="none"><path d="M12 3v6M9 6h6" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/><path d="M6 21c0-4 2.7-7 6-7s6 3 6 7" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg></div>
+        <h3>باقات التعازي</h3><p>تنسيقات هادئة راقية تُعبّر عن مواساتك ووقوفك بجانب أحبّتك.</p>
+      </div></div>
+      <div class="ccard rv d2"><div class="core">
+        <div class="ic"><svg viewBox="0 0 24 24" fill="none"><path d="M4 9l8-5 8 5v6l-8 5-8-5V9Z" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></svg></div>
+        <h3>تغليف الهدايا</h3><p>تغليف احترافي أنيق لهداياك يمنحها لمسة فخامة قبل أن تُهدى.</p>
+      </div></div>
+    </div>
+  </div>
+</section>
+
+<!-- OCCASIONS -->
+<section class="sec occ">
+  <div class="wrap">
+    <div class="shead rv">
+      <span class="kick">لكل مناسبة زهرتها</span>
+      <h2>نرافقك في كل لحظة تستحق الاحتفاء</h2>
+      <p>مهما كانت المناسبة، لدينا التنسيق الذي يعبّر عنها بصدق.</p>
+    </div>
+    <div class="occ-row">
+      <span class="chip rv"><span class="em">·</span> أعراس وخطوبة</span>
+      <span class="chip rv d1"><span class="em">·</span> مواليد جديدة</span>
+      <span class="chip rv d1"><span class="em">·</span> تخرّج ونجاح</span>
+      <span class="chip rv d2"><span class="em">·</span> عيد ميلاد</span>
+      <span class="chip rv d2"><span class="em">·</span> هدايا رومانسية</span>
+      <span class="chip rv d3"><span class="em">·</span> شكر وتقدير</span>
+      <span class="chip rv d3"><span class="em">·</span> تعازٍ ومواساة</span>
+      <span class="chip rv d4"><span class="em">·</span> مناسبات رسمية</span>
+    </div>
+  </div>
+</section>
+
+<!-- GALLERY -->
+<section class="sec" id="gallery">
+  <div class="wrap">
+    <div class="shead rv">
+      <span class="kick">المعرض</span>
+      <h2>من أعمالنا الحقيقية</h2>
+      <p>لمحة من تنسيقاتنا وباقاتنا التي أعددناها بحبٍ لعملائنا في الدمام.</p>
+    </div>
+    <div class="gal" id="gal">
+      <div class="gi rv"><img src="assets/img/p03.jpg" alt="تنسيق هدايا فاخر"><span class="zoom"><svg viewBox="0 0 24 24" fill="none"><circle cx="11" cy="11" r="7" stroke="currentColor" stroke-width="1.6"/><path d="M16 16l4 4M11 8v6M8 11h6" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></span></div>
+      <div class="gi rv"><img src="assets/img/p04.jpg" alt="باقة وردية في صندوق"><span class="zoom"><svg viewBox="0 0 24 24" fill="none"><circle cx="11" cy="11" r="7" stroke="currentColor" stroke-width="1.6"/><path d="M16 16l4 4M11 8v6M8 11h6" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></span></div>
+      <div class="gi rv"><img src="assets/img/p05.jpg" alt="تنسيق مولود بالبالونات"><span class="zoom"><svg viewBox="0 0 24 24" fill="none"><circle cx="11" cy="11" r="7" stroke="currentColor" stroke-width="1.6"/><path d="M16 16l4 4M11 8v6M8 11h6" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></span></div>
+      <div class="gi rv"><img src="assets/img/p07.jpg" alt="باقة زهور بنفسجية"><span class="zoom"><svg viewBox="0 0 24 24" fill="none"><circle cx="11" cy="11" r="7" stroke="currentColor" stroke-width="1.6"/><path d="M16 16l4 4M11 8v6M8 11h6" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></span></div>
+      <div class="gi rv"><img src="assets/img/p06.jpg" alt="بوكيه ورد بتغليف زهري"><span class="zoom"><svg viewBox="0 0 24 24" fill="none"><circle cx="11" cy="11" r="7" stroke="currentColor" stroke-width="1.6"/><path d="M16 16l4 4M11 8v6M8 11h6" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></span></div>
+      <div class="gi rv"><img src="assets/img/p08.jpg" alt="باقة زهور ملوّنة"><span class="zoom"><svg viewBox="0 0 24 24" fill="none"><circle cx="11" cy="11" r="7" stroke="currentColor" stroke-width="1.6"/><path d="M16 16l4 4M11 8v6M8 11h6" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></span></div>
+      <div class="gi rv"><img src="assets/img/p09.jpg" alt="تنسيق مولود بالثوب"><span class="zoom"><svg viewBox="0 0 24 24" fill="none"><circle cx="11" cy="11" r="7" stroke="currentColor" stroke-width="1.6"/><path d="M16 16l4 4M11 8v6M8 11h6" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></span></div>
+      <div class="gi rv"><img src="assets/img/p11.jpg" alt="داخل متجر زهر المودة"><span class="zoom"><svg viewBox="0 0 24 24" fill="none"><circle cx="11" cy="11" r="7" stroke="currentColor" stroke-width="1.6"/><path d="M16 16l4 4M11 8v6M8 11h6" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></span></div>
+      <div class="gi rv"><img src="assets/img/p12.jpg" alt="تغليف الباقات بعناية"><span class="zoom"><svg viewBox="0 0 24 24" fill="none"><circle cx="11" cy="11" r="7" stroke="currentColor" stroke-width="1.6"/><path d="M16 16l4 4M11 8v6M8 11h6" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></span></div>
+    </div>
+  </div>
+</section>
+
+<!-- WHY -->
+<section class="sec why" id="why">
+  <div class="wrap">
+    <div class="shead rv">
+      <span class="kick">لماذا زهر المودة</span>
+      <h2>لأن التفاصيل الصغيرة تصنع الفرق</h2>
+    </div>
+    <div class="why-grid">
+      <div class="wcard rv">
+        <div class="ic"><svg viewBox="0 0 24 24" fill="none"><path d="M12 4c2 3 5 4 5 7a5 5 0 0 1-10 0c0-3 3-4 5-7Z" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></svg></div>
+        <h3>ورد طازج يوميًا</h3><p>نختار زهورنا بعناية يوميًا لنضمن نضارتها وثباتها أطول فترة ممكنة.</p>
+      </div>
+      <div class="wcard rv d1">
+        <div class="ic"><svg viewBox="0 0 24 24" fill="none"><path d="M5 12l4 4 10-10" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+        <h3>تنسيق احترافي</h3><p>أيدٍ خبيرة تنسّق كل باقة بذوقٍ رفيع يليق بالمناسبة ومقام مُهديها.</p>
+      </div>
+      <div class="wcard rv d2">
+        <div class="ic"><svg viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="8" stroke="currentColor" stroke-width="1.5"/><path d="M12 8v4l3 2" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg></div>
+        <h3>تسليم في موعده</h3><p>نلتزم بموعد التسليم داخل الدمام لتصل هديتك في اللحظة المناسبة.</p>
+      </div>
+      <div class="wcard rv d3">
+        <div class="ic"><svg viewBox="0 0 24 24" fill="none"><path d="M4 9l8-5 8 5v6l-8 5-8-5V9Z" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/><path d="M8 11l3 3 5-5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+        <h3>تغليف يليق بك</h3><p>تغليف أنيق ولمسة أخيرة تجعل من كل هدية تجربة فاخرة لا تُنسى.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ORDER -->
+<section class="sec order" id="order">
+  <div class="wrap">
+    <div class="order-shell rv">
+      <div class="order-core">
+        <div class="order-aside">
+          <span class="kick">اطلب باقتك</span>
+          <h2>جهّز طلبك في دقيقة</h2>
+          <p>املأ التفاصيل وسنستقبل طلبك مباشرةً على واتساب لنجهّز لك باقة تليق بمناسبتك.</p>
+          <span class="waline"><svg width="22" height="22" viewBox="0 0 24 24" fill="#fff"><path d="M17.5 14.4c-.3-.1-1.7-.8-2-.9s-.5-.1-.7.2-.8.9-1 1.1-.4.2-.7.1a8 8 0 0 1-2.4-1.5 9 9 0 0 1-1.6-2c-.2-.3 0-.5.1-.6l.5-.6.3-.5v-.5c0-.2-.7-1.6-.9-2.2s-.5-.5-.7-.5h-.6c-.2 0-.5.1-.8.4a3.4 3.4 0 0 0-1 2.5 5.8 5.8 0 0 0 1.3 3.1 13.4 13.4 0 0 0 5.1 4.5c.7.3 1.3.5 1.7.6.7.2 1.4.2 1.9.1.6-.1 1.7-.7 2-1.4s.3-1.3.2-1.4-.3-.2-.6-.3Z"/></svg> 0550369396</span>
+        </div>
+        <form class="order-form" id="orderForm" novalidate>
+          <div class="fld">
+            <label for="oName">الاسم</label>
+            <input type="text" id="oName" placeholder="اسمك الكريم" autocomplete="name">
+          </div>
+          <div class="frow">
+            <div class="fld">
+              <label for="oType">نوع الطلب</label>
+              <select id="oType">
+                <option>باقة عروس</option>
+                <option>بوكيه ورد</option>
+                <option>صندوق ورد</option>
+                <option>تنسيق مناسبة</option>
+                <option>باقة تعزية</option>
+                <option>تغليف هدية</option>
+              </select>
+            </div>
+            <div class="fld">
+              <label for="oDate">تاريخ التسليم</label>
+              <input type="date" id="oDate">
+            </div>
+          </div>
+          <div class="fld">
+            <label for="oNotes">ملاحظات إضافية</label>
+            <textarea id="oNotes" placeholder="الألوان المفضّلة، عبارة البطاقة، عنوان التسليم..."></textarea>
+          </div>
+          <span class="ferr" id="ferr">فضلًا اكتب اسمك وتفاصيل طلبك لإكمال الإرسال.</span>
+          <button type="submit" class="btn btn-primary">أرسل الطلب عبر واتساب
+            <span class="ico"><svg viewBox="0 0 24 24" fill="none"><path d="M14 5l-7 7 7 7" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+          </button>
+        </form>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section class="sec" id="contact" style="background:var(--paper)">
+  <div class="wrap">
+    <div class="shead rv">
+      <span class="kick">تواصل معنا</span>
+      <h2>نسعد بخدمتك في الدمام</h2>
+    </div>
+    <div class="contact-grid">
+      <div class="cc rv">
+        <div class="ic"><svg viewBox="0 0 24 24" fill="none"><path d="M5 5h4l1.5 4-2 1.5a11 11 0 0 0 5 5l1.5-2 4 1.5V19a2 2 0 0 1-2 2C10 21 3 14 3 6a2 2 0 0 1 2-1Z" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></svg></div>
+        <h3>اتصال مباشر</h3>
+        <p>للطلب والاستفسار</p>
+        <a class="big" href="tel:0550369396">0550369396</a>
+      </div>
+      <div class="cc rv d1">
+        <div class="ic"><svg viewBox="0 0 24 24" fill="#25d366"><path d="M17.5 14.4c-.3-.1-1.7-.8-2-.9s-.5-.1-.7.2-.8.9-1 1.1-.4.2-.7.1a8 8 0 0 1-2.4-1.5 9 9 0 0 1-1.6-2c-.2-.3 0-.5.1-.6l.5-.6.3-.5v-.5c0-.2-.7-1.6-.9-2.2s-.5-.5-.7-.5h-.6c-.2 0-.5.1-.8.4a3.4 3.4 0 0 0-1 2.5 5.8 5.8 0 0 0 1.3 3.1 13.4 13.4 0 0 0 5.1 4.5c.7.3 1.3.5 1.7.6.7.2 1.4.2 1.9.1.6-.1 1.7-.7 2-1.4s.3-1.3.2-1.4-.3-.2-.6-.3Z"/></svg></div>
+        <h3>واتساب</h3>
+        <p>راسلنا لطلب باقتك</p>
+        <a class="big" href="https://wa.me/966550369396" target="_blank" rel="noopener">966550369396+</a>
+      </div>
+      <div class="cc rv d2">
+        <div class="ic"><svg viewBox="0 0 24 24" fill="none"><path d="M12 21s-7-5.5-7-11a7 7 0 0 1 14 0c0 5.5-7 11-7 11Z" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/><circle cx="12" cy="10" r="2.4" stroke="currentColor" stroke-width="1.5"/></svg></div>
+        <h3>موقعنا</h3>
+        <p>شارع الإمام محمد بن سعود، المنار، الدمام</p>
+        <a class="big" style="font-size:1rem" href="https://www.google.com/maps/search/%D8%B2%D9%87%D8%B1+%D8%A7%D9%84%D9%85%D9%88%D8%AF%D8%A9+%D8%A7%D9%84%D8%AF%D9%85%D8%A7%D9%85" target="_blank" rel="noopener">عرض على خرائط قوقل</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <div class="ftop">
+      <a href="#" class="brand">
+        <span class="mk"><svg viewBox="0 0 24 24" fill="none"><path d="M12 3c1.6 0 2.9 1.3 2.9 2.9C16.5 5 18 6.5 18 8.6c0 1.5-1 2.8-2.4 3.2C17 12.6 18 14 18 15.6 18 17.7 16.3 19 14.3 19c-.9 0-1.7-.3-2.3-.9-.6.6-1.4.9-2.3.9C7.7 19 6 17.7 6 15.6c0-1.6 1-3 2.4-3.8C7 11.4 6 10.1 6 8.6 6 6.5 7.5 5 9.1 5.9 9.1 4.3 10.4 3 12 3Z" stroke="currentColor" stroke-width="1.4" fill="currentColor" fill-opacity=".18"/><circle cx="12" cy="12" r="1.7" fill="currentColor"/></svg></span>
+        زهر المودة
+      </a>
+      <div class="fnav">
+        <a href="#about">عن المتجر</a>
+        <a href="#collections">تشكيلاتنا</a>
+        <a href="#gallery">المعرض</a>
+        <a href="#order">اطلب باقتك</a>
+        <a href="#contact">تواصل</a>
+      </div>
+    </div>
+    <div class="fbot">
+      <span>© <span class="num">2026</span> زهر المودة · تنسيق زهور وتغليف هدايا · الدمام</span>
+      <span>صُمّم بواسطة <a href="https://wa.me/966505989304" target="_blank" rel="noopener">Ali</a></span>
+    </div>
+  </div>
+</footer>
+
+<a class="fab" href="https://wa.me/966550369396?text=%D8%A7%D9%84%D8%B3%D9%84%D8%A7%D9%85%20%D8%B9%D9%84%D9%8A%D9%83%D9%85%D8%8C%20%D8%A3%D8%B1%D8%BA%D8%A8%20%D8%A8%D8%B7%D9%84%D8%A8%20%D8%A8%D8%A7%D9%82%D8%A9%20%D9%85%D9%86%20%D8%B2%D9%87%D8%B1%20%D8%A7%D9%84%D9%85%D9%88%D8%AF%D8%A9" target="_blank" rel="noopener" aria-label="واتساب">
+  <svg viewBox="0 0 24 24"><path d="M12 2a10 10 0 0 0-8.6 15l-1.3 4.8 4.9-1.3A10 10 0 1 0 12 2Zm5.9 14.4c-.2.7-1.4 1.3-2 1.4-.5.1-1.2.1-1.9-.1-.4-.1-1-.3-1.7-.6a13.4 13.4 0 0 1-5.1-4.5A5.8 5.8 0 0 1 5 9.5a3.4 3.4 0 0 1 1-2.5c.3-.3.6-.4.8-.4h.6c.2 0 .5-.1.7.5s.9 2 .9 2.2v.5l-.3.5-.5.6c-.1.1-.3.3-.1.6a9 9 0 0 0 1.6 2 8 8 0 0 0 2.4 1.5c.3.1.5 0 .7-.1s.8-.9 1-1.1.4-.3.7-.2 1.7.8 2 .9.5.2.6.3.1.7-.1 1.3Z"/></svg>
+</a>
+
+<div id="lb"><button class="x" id="lbx" aria-label="إغلاق">×</button><img id="lbimg" src="" alt=""></div>
+
+<script>
+(function(){
+  "use strict";
+  // preloader
+  window.addEventListener('load',function(){document.body.classList.add('loaded');});
+  setTimeout(function(){document.body.classList.add('loaded');},2200);
+
+  // nav scroll state + progress
+  var nav=document.getElementById('nav'),prog=document.getElementById('prog');
+  function onScroll(){
+    var y=window.scrollY||document.documentElement.scrollTop;
+    nav.classList.toggle('stuck',y>40);
+    var h=document.documentElement.scrollHeight-window.innerHeight;
+    prog.style.transform='scaleX('+(h>0?y/h:0)+')';
+  }
+  window.addEventListener('scroll',onScroll,{passive:true});onScroll();
+
+  // burger
+  var burger=document.getElementById('burger'),mpanel=document.getElementById('mpanel');
+  function closeMenu(){document.body.classList.remove('menu-open');}
+  burger.addEventListener('click',function(){document.body.classList.toggle('menu-open');});
+  mpanel.querySelectorAll('a').forEach(function(a){a.addEventListener('click',closeMenu);});
+
+  // reveal
+  try{
+    var io=new IntersectionObserver(function(es){
+      es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target);}});
+    },{threshold:.12,rootMargin:'0px 0px -7% 0px'});
+    document.querySelectorAll('.rv').forEach(function(el){io.observe(el);});
+    setTimeout(function(){document.querySelectorAll('.rv').forEach(function(el){el.classList.add('in');});},2600);
+  }catch(e){document.querySelectorAll('.rv').forEach(function(el){el.classList.add('in');});}
+
+  // petals (skip on reduced motion)
+  if(!window.matchMedia('(prefers-reduced-motion:reduce)').matches){
+    var media=document.querySelector('.hero-media');
+    if(media){
+      for(var i=0;i<7;i++){
+        var p=document.createElement('span');p.className='petal';
+        p.style.insetInlineStart=(8+Math.random()*84)+'%';
+        p.style.animationDuration=(9+Math.random()*7)+'s';
+        p.style.animationDelay=(Math.random()*8)+'s';
+        p.style.transform='scale('+(.7+Math.random()*.8)+')';
+        media.appendChild(p);
+      }
+    }
+  }
+
+  // lightbox
+  var lb=document.getElementById('lb'),lbimg=document.getElementById('lbimg'),lbx=document.getElementById('lbx');
+  document.querySelectorAll('#gal .gi img').forEach(function(im){
+    im.addEventListener('click',function(){lbimg.src=im.src;lbimg.alt=im.alt;lb.classList.add('on');});
+  });
+  function closeLb(){lb.classList.remove('on');}
+  lbx.addEventListener('click',closeLb);
+  lb.addEventListener('click',function(e){if(e.target===lb)closeLb();});
+  document.addEventListener('keydown',function(e){if(e.key==='Escape'){closeLb();closeMenu();}});
+
+  // order form -> whatsapp
+  var WA='966550369396';
+  var form=document.getElementById('orderForm'),ferr=document.getElementById('ferr');
+  form.addEventListener('submit',function(e){
+    e.preventDefault();
+    var name=document.getElementById('oName').value.trim();
+    var type=document.getElementById('oType').value;
+    var date=document.getElementById('oDate').value;
+    var notes=document.getElementById('oNotes').value.trim();
+    if(!name){ferr.classList.add('show');document.getElementById('oName').focus();return;}
+    ferr.classList.remove('show');
+    var msg='السلام عليكم، أرغب بطلب من زهر المودة'
+      +'\nالاسم: '+name
+      +'\nنوع الطلب: '+type
+      +(date?'\nتاريخ التسليم: '+date:'')
+      +(notes?'\nملاحظات: '+notes:'');
+    window.open('https://wa.me/'+WA+'?text='+encodeURIComponent(msg),'_blank');
+  });
+})();
+</script>
+</body>
+</html>
